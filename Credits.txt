@@ -1,0 +1,16 @@
+地图及 campus.geojson © OpenStreetMap contributors, ODbL 1.0
+https://www.openstreetmap.org/copyright
+https://www.openstreetmap.org/way/287663050
+https://opendatacommons.org/licenses/odbl/1-0/
+Copernicus DEM GLO-30
+produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM
+Additional elevation reference: Mapzen Terrain Tiles / AWS Open Data https://registry.opendata.aws/terrain-tiles/
+Imagery reference: Esri World Imagery, Esri, Maxar, Earthstar Geographics and the GIS User Community. https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer
+Three.js r160 – MIT. Simran Sachdeva, perspective-illusion / simcraft – MIT.
+https://github.com/dotslashsimran/simcraft/tree/main/skills/video/perspective-illusion
+
+
+獬豸原图 xiezhi.jpg 由项目作者提供，版权归原作者所有。
+
+个人饭制，非云南大学官方出品。云大相关素材版权归云南大学所有，第三方素材版权归各自权利人所有。如有侵权，必删。校园景观无法完全还原，难免有疏漏，敬请见谅。

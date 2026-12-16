@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#184863">
+<meta name="description" content="在云海间俯瞰云南大学呈贡校区。观看一分钟昼夜短片，或从明远楼出发，自由漫游校园。个人创作，非官方作品。">
+<link rel="icon" href="data:,">
+<title>云上昼夜 · 云南大学呈贡校区</title>
+<link rel="stylesheet" href="campus.css">
+</head>
+<body class="intro">
+<main><canvas id="frame" aria-label="云南大学呈贡校区三维漫游"></canvas><div id="pins"></div></main>
+<div id="theatre">
+<video id="reel" autoplay loop playsinline muted preload="auto" disablepictureinpicture disableremoteplayback poster="cover.jpg" src="open.mp4"></video>
+<div id="sceneCaption" hidden><h2 id="sceneName"></h2></div>
+<button id="enter">点击任意键进入云大</button>
+</div>
+<script>
+(()=>{
+ const root=document.body,v=document.getElementById('reel'),enter=document.getElementById('enter')
+ if(location.search.includes('capture')){v.pause();v.removeAttribute('src');v.load();root.className='capture';return}
+ let requested=false,prepared=false
+ function arrive(){
+   if(!requested||!prepared)return
+   v.pause();root.classList.remove('intro')
+   window.dispatchEvent(new Event('resize'))
+ }
+ function open(e){
+   if(!root.classList.contains('intro')||e.metaKey||e.ctrlKey||e.altKey)return
+   e.preventDefault();e.stopImmediatePropagation()
+   if(requested)return
+   requested=true;enter.hidden=true;arrive()
+ }
+ window.addEventListener('click',open,true)
+ window.addEventListener('keydown',open,true)
+ window.campusReady=()=>{prepared=true;arrive()}
+ v.muted=true;v.play().catch(()=>{})
+ window.addEventListener('error',e=>{
+  if(!prepared&&e.message){enter.hidden=false;enter.textContent='三维场景未能载入，点击重试';enter.onclick=()=>location.reload();requested=true;window.removeEventListener('click',open,true)}
+ })
+})()
+</script>
+
+
+<div id="controls">
+<aside id="locator" hidden>
+<canvas id="map" title="北向朝上，点击定位" aria-label="校园地图，蓝箭头为相机朝向，橙点为焦点"></canvas>
+<div class="legend"><i></i><b id="bearing">北</b><button id="layer">核对</button><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a><button id="enlarge" aria-label="切换地图大小">放大</button></div>
+<div id="key" hidden>红虚线为原轮廓　青色为楼翼　橙色为连接段</div>
+</aside>
+<div id="flight" hidden><div id="stick" aria-label="拖动摇杆移动"><i id="knob"></i></div><div class="alt"><button id="ascend" aria-label="上升">↑</button><button id="speed">加速</button><button id="descend" aria-label="下降">↓</button></div></div>
+<section id="menu" aria-label="漫游菜单" hidden>
+<div id="guidePage">
+<div class="mast"><span class="seal">云大</span><h1>呈贡校区</h1><button id="play"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8L16 12L10 16Z"/></svg>看短片</button></div>
+<div class="line"><label class="loc"><svg viewBox="0 0 24 24"><path d="M12 22S4 14 4 10A8 8 0 1 1 20 10Q20 14 12 22Z"/><circle cx="12" cy="10" r="3"/></svg><select id="poi" aria-label="前往地点"><option value="">全校鸟瞰</option></select></label><button id="full">全校</button></div>
+<div class="line modes"><button id="focus">定点环视</button><button id="roam">自由漫游</button></div>
+<label class="line climate">雨夜<input type="range" id="weather" min="0" max="100" value="100" aria-label="天气">晴天</label>
+<div class="options"><button id="maptoggle">地图</button><button id="tags">地名</button><button id="styleBtn" class="active" aria-pressed="true">版画</button><button id="expand">全屏</button></div>
+<p id="help"></p>
+<button id="about" aria-expanded="false" aria-controls="invitation"><span>欢迎报考云南大学</span>版权声明 ›</button>
+</div>
+<section id="invitation" hidden aria-labelledby="welcome">
+ <h2 id="welcome">欢迎报考云南大学</h2>
+ <nav aria-label="云南大学相关链接">
+  <a href="https://www.ynu.edu.cn/" target="_blank" rel="noopener noreferrer">学校官网</a>
+  <a href="https://zsb.ynu.edu.cn/" target="_blank" rel="noopener noreferrer">本科招生</a>
+  <a href="https://www.grs.ynu.edu.cn/zsgz.htm" target="_blank" rel="noopener noreferrer">研究生招生</a>
+ </nav>
+ <section aria-label="版权声明">
+  <h3>版权声明</h3>
+  <p>本作品为个人饭制，非云南大学官方出品。</p>
+  <p>云大相关素材版权归云南大学所有，第三方素材版权归各自权利人所有。<br>如有侵权，必删。</p>
+  <p>校园难以完全还原，如有瑕疵，敬请见谅。</p>
+ </section>
+ <button id="backToCampus">返回菜单</button>
+</section>
+</section>
+<button id="mascot" aria-label="獬豸，打开漫游菜单" aria-expanded="false" aria-controls="menu">
+<svg viewBox="0 0 410 425" aria-hidden="true">
+<defs>
+ <image id="original" width="640" height="452" href="xiezhi.jpg"/>
+ <clipPath id="face"><path d="M112 179 Q103 162 112 143 Q115 153 124 149 L129 140 Q125 127 129 118 L153 122 Q151 110 124 106 Q160 85 186 93 Q182 84 164 74 Q195 55 228 88 Q233 84 228 74 Q243 71 261 84 Q283 74 306 46 Q326 94 305 120 Q323 116 343 128 Q326 137 326 157 L331 159 L329 171 Q335 177 341 169 Q356 207 315 217 Q321 229 331 228 Q318 252 274 257 L265 268 Q256 280 222 286 C148 288 76 255 112 179Z"/></clipPath>
+ <clipPath id="bodypart"><path d="M132 281 L219 275 L268 264 Q278 266 272 274 Q279 277 272 284 Q276 298 237 303 Q216 308 233 320 L256 321 L261 311 L267 313 L280 310 L277 319 L290 328 L279 332 L277 340 L269 338 L264 343 L256 334 L256 328 Q232 346 211 354 C236 369 229 405 189 395 Q172 391 176 370 Q177 362 166 351 Q155 333 156 311 L128 307 Q111 321 105 302 Q111 294 95 289 Q82 285 87 273 Q99 262 119 274 L117 269 Q127 271 132 281Z"/></clipPath>
+ <clipPath id="paw"><path d="M156 288 L155 311 L128 307 Q111 321 105 302 Q111 294 95 289 Q82 285 87 273 Q99 262 119 274 L117 269 Q127 271 132 281Z"/></clipPath>
+ <clipPath id="hand"><path d="M225 278 L236 265 Q231 251 242 254 L254 263 Q277 259 272 274 Q279 277 272 284 Q276 298 237 303 L221 296Z"/></clipPath>
+</defs>
+<ellipse cx="219" cy="390" rx="141" ry="13" fill="#173e4e" opacity=".18"/>
+<g class="sprite">
+ <g class="torso"><use href="#original" clip-path="url(#bodypart)"/></g>
+ <g class="paws"><use href="#original" clip-path="url(#paw)" transform="translate(5 79)"/><use href="#original" clip-path="url(#hand)" transform="translate(-35 84)"/></g>
+ <g class="head"><use href="#original" clip-path="url(#face)"/></g>
+ <g class="wave"><use href="#original" clip-path="url(#hand)"/></g>
+</g>
+</svg></button>
+</div>
+<script src="three.min.js"></script>
+<script src="geo.js"></script>
+<script src="film.js"></script>
+<script src="explore.js"></script>
+</body></html>
+
