@@ -362,8 +362,13 @@ function swan(x,z,k){
  let path=new T.CatmullRomCurve3([[.25,.21],[.39,.32],[.46,.48],[.46,.64],[.38,.84],[.414,.984],[.532,1.03]].map(([x,y])=>new V(x,y,0)))
  obj(new T.TubeGeometry(path,28,.066,9),0,0,0,1,1,1,charcoal)
  obj(ball,.55,1.027,0,.249,.2,.173,'181d2c')
- obj(ball,.734,.989,0,.236,.072,.092,'dc4835',0,0,-.18);obj(ball,.824,.97,0,.043,.053,.083,'f3cfc5')
- for(let s of [-1,1])obj(ball,.587,1.06,s*.081,.023,.023,.022,'e86649')
+ obj(ball,.734,.989,0,.236,.072,.092,'dc4835',0,0,-.18);obj(ball,.809,.975,0,.053,.061,.087,'ffebe4',0,0,-.18);obj(ball,.837,.969,0,.042,.047,.062,'ad392a',0,0,-.18)
+ for(let s of [-1,1]){
+  obj(ball,.587,1.06,s*.081,.037,.036,.025,'bd4330')
+  obj(ball,.589,1.06,s*.088,.027,.028,.021,'110e1c')
+  obj(ball,.593,1.065,s*.098,.009,.009,.008,'fffdeb')
+  obj(ball,.718,1.009,s*.031,.031,.009,.008,'75332c',0,0,-.18)
+ }
  finish();pool=before;let actors=scene.children.slice(start)
  TICK.push(ms=>{let t=ms*.001-11.2; for(let a of actors){a.position.set(x+.42*t,-31.82+.014*Math.cos(t*3+k),z+.08*Math.sin(t*1.6+k));a.rotation.y=.12*Math.sin(t*1.4+k)+k*.16}})
 }
@@ -1273,7 +1278,41 @@ local(-675,-35,-354,-.584,()=>{
  for(let i=0;i<4;i++)box(a*4.9,6.64+i*.253,-6,.58+i*.38,.24,.65+i*.33,'813c20')
  }
  local(0,0,-8.62,0,()=>tiles(14.1,8.8,7.55,2.62))
- box(0,7.46,-5.92,10.7,.48,.5,'5c392a');type('晚翠园',0,7.15,-5.58,3.42,.88,'#ffce80','#693424')
+  // The view from the lake now descends into the courtyard. Detail the timberwork at this scale.
+ box(0,7.41,-5.92,10.7,.48,.5,'5c392a')
+ for(const s of [-1,1]){
+   for(let i=0;i<9;i++)box(s*4.25,.31+i*.122,-2.16-i*.32,2.04,.25+i*.244,.34,'c4b196')
+   for(const x of [3.19,5.32])line(s*x,1.03,-2.05,s*x,3.03,-4.98,.103,'7b412d')
+   for(let i=0;i<=4;i++)for(const x of [3.19,5.32])cyl(s*x,.76+.49*i,-2.22-i*.668,.087,.84,'6b3a2d')
+   for(let j=0;j<3;j++)box(s*4.9,2.92+.24*j,-6,.46,.061,.46,'d3aa62')
+   for(let i=1;i<=6;i++){
+    let z=-9.52,x=s*(i-.5)*.81
+    box(x,4.9,z,.817,4.86,.17,'713923')
+    box(x,4.94,z+.11,.72,2.72,.1,'384949')
+    for(let j=-2;j<=2;j++)box(x+.14*j,4.94,z+.191,.029,2.72,.05,'975433')
+    for(let j=-4;j<=4;j++)box(x,4.94+.31*j,z+.186,.74,.034,.053,'ad6c39')
+    for(let k of [3.045,6.83]){
+     box(x,k,z+.12,.67,.71,.1,'a75732')
+     box(x,k,z+.18,.57,.59,.053,'612f24')
+     box(x,k,z+.22,.32,.32,.05,'975432',0,0,PI/4)
+    }
+   }
+   for(let i=0;i<8;i++){
+    let x=s*(i+.5)*.565
+    box(x,6.96,-5.95,.523,.36,.21,'3a605a')
+    box(x,6.97,-5.812,.24,.24,.055,'cc9e53',0,0,PI/4)
+   }
+ }
+ for(let y of [2.51,3.53,6.41,7.27])box(0,y,-9.03,10.2,.12,.25,'472826')
+ box(0,6.7,-5.94,9.68,.16,.28,'77372a')
+ box(0,6.89,-5.57,3.91,1.24,.21,'4a2418')
+ box(0,6.89,-5.454,3.77,1.134,.04,'e9ba64')
+ type('晚翠园',0,6.89,-5.414,3.66,1.03,'#fff0ad','#331913')
+ const plaque=scene.children[scene.children.length-1]
+ plaque.material.transparent=false;plaque.material.depthWrite=true
+ plaque.material.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>', '#include <opaque_fragment>\ngl_FragColor.a=.59;')}
+
+
  for(let s of [-1,1]){plant(10*s,.1,-3.7,5.83,'hackberry',true);plant(10*s,.1,7,5,'camphor',true)}
 })
 // 云山植物园分层种植，保留林间步径、观测区与院落
@@ -1385,7 +1424,7 @@ function peafowl(x,z,a,open){
  for(let s of [-1,1]){
  soft(s*.063,.475,.161,.038,.076,.158,'fff9eb',.2)
  soft(s*.077,.479,.183,.022,.043,.081,'052951')
- soft(s*.083,.486,.19,.013,.024,.026,'050c13')
+ soft(s*.085,.486,.194,.016,.029,.033,'050c13');soft(s*.091,.491,.201,.009,.01,.012,'fffaf3')
  }
  obj(coneG,0,.461,.285,.08,.126,.072,beak,PI/2+.13)
  for(let i=-3;i<=3;i++){
@@ -1395,11 +1434,15 @@ function peafowl(x,z,a,open){
  let fan=part(b,0,.34,-.17,()=>{
  if(!open)return
  for(let k=0;k<4;k++){
- let n=34-5*k,r=1.33-.214*k
+ let n=33-5*k,r=1.33-.214*k
  for(let j=0;j<=n;j++){
  let t=(j/n-.5)*(PI*1.119-.037*k),s=Math.sin(t),c=Math.cos(t),v=-.119-.14*c+.097*k
  let feather=(u,d,w,l,h,color)=>obj(ball,s*u,c*u,v*u/r+d,w,l,h,color,0,0,-t)
- feather(r*.56,0,r*.166,r*.974,.043,[jade,'138e71','329553','1d8f66'][k])
+ feather(r*.53,0,r*.156,r*.953,.043,[jade,'138e71','329553','1d8f66'][k])
+ for(let j=0;j<3;j++){
+  const u=r*(.74+j*.043)
+  for(let side of [-1,1])line(s*u,c*u,v*u/r+.029,s*(u+.054)+side*c*.046,c*(u+.054)-side*s*.046,v*(u+.054)/r+.026,.005,j%2?'8ac682':'47ae88')
+ }
  line(0,0,0,s*r,c*r,v+.034,.011,'c7b657')
  feather(r,.026,.126,.173,.048,'7db480')
  feather(r,.046,.109,.147,.044,'ffb838')
@@ -1408,10 +1451,16 @@ function peafowl(x,z,a,open){
  }
  }
  })
- TICK.push(ms=>{let t=ms*.001+a;neck.rotation.y=.62*Math.sin(t*1.79);neck.rotation.x=.11*Math.cos(t*3.46);fan.rotation.z=.037*Math.sin(4*t);fan.scale.x=.954+.042*Math.sin(t*2.77)})
+ TICK.push(ms=>{let t=ms*.001+a;neck.rotation.y=.62*Math.sin(t*1.79);neck.rotation.x=.11*Math.cos(t*3.46);fan.rotation.z=.037*Math.sin(4*t);fan.scale.x=.966+.032*Math.sin(t*2.77)
+ if(open&&location.search.includes("capture")){
+   const bloom=T.MathUtils.smootherstep(ms,12060,12750)
+   fan.rotation.x=-1.12*(1-bloom)-.046*Math.sin(5*t)
+   fan.scale.x*=.59+.41*bloom
+   fan.rotation.z+=.014*Math.sin(t*36)*bloom
+ }})
 }
 function alpaca(x,z,a,col,shade,sz,phase){
- let b=animal(x,-26.28,z,a);b.scale.setScalar(sz)
+ let b=animal(x,-26.28,z,location.search.includes("capture")?PI+a*.35:a);b.scale.setScalar(sz)
  part(b,0,0,0,()=>{
  soft(0,.756,0,.553,.676,1.01,col);soft(0,.777,-.337,.526,.567,.533,col)
  soft(0,.811,-.589,.184,.364,.174,col,.58)
@@ -1441,19 +1490,26 @@ function alpaca(x,z,a,col,shade,sz,phase){
  soft(.133*s,.71,.292,.045,.061,.048,'20162a')
  soft(.143*s,.721,.309,.014,.016,.018,'fffbe6')
  soft(.038*s,.679,.433,.064,.039,.034,'45302d')
- line(0,.634,.451,s*.049,.613,.437,.009,'3c2629')
+ line(0,.66,.45,0,.629,.452,.007,'503330')
+ line(0,.629,.452,s*.029,.621,.446,.008,'503330')
+ line(s*.029,.621,.446,s*.055,.633,.434,.008,'503330')
  }
  for(let j=0;j<14;j++)soft(.135*Math.sin(1.7*j),.807+rnd()*.047,.198+.112*Math.cos(1.7*j),.102,.099,.115,col)
  })
- TICK.push(ms=>{let t=ms*.001+phase;head.rotation.y=.41*Math.sin(t*1.97);head.rotation.x=.09+.09*Math.cos(t*2.39)+(phase===3?1.99*T.MathUtils.smoothstep(Math.cos(t*1.64),-.55,.72):0)})
+ TICK.push(ms=>{let t=ms*.001+phase;head.rotation.y=.41*Math.sin(t*1.97);if(phase===0&&location.search.includes("capture")){
+ const follow=T.MathUtils.smootherstep(ms,14700,15200)*(1-T.MathUtils.smootherstep(ms,15800,16280))
+ head.rotation.y=T.MathUtils.lerp(head.rotation.y,-.25+.62*T.MathUtils.smootherstep(ms,15050,15850),follow)
+ head.rotation.z=-.126*T.MathUtils.smootherstep(ms,15200,15740)*follow
+ }
+ head.rotation.x=.09+.09*Math.cos(t*2.39)+(phase===3?1.99*T.MathUtils.smoothstep(Math.cos(t*1.64),-.55,.72):0)})
 }
-peafowl(-627,-174,.18,true);peafowl(-625.43,-174.61,-.88,false)
+peafowl(-627,-174,.18,true);peafowl(-624.33,-173.75,-.28,false)
 alpaca(-865,104,-.53,'fff3da','dec19a',1,0);alpaca(-866.69,104.32,.68,'b3784d','80543c',.939,3);alpaca(-863.45,103.49,-1.38,'f5dfa6','ac7243',.769,1)
 for(let [x,y,z,w] of [[-865,-26.3,104,22],[-627,-29.7,-174,17]]){
  local(x,y,z,0,()=>{
  for(let s of [-1,1])local(0,0,0,s*PI/2,()=>{for(let j=-3;j<=3;j++)box(j*2,.57,w*.5,.167,1.41,.176,'845538')
  for(let t of [.51,1.04])box(0,t,w*.5,12,.14,.12,'c59865')})
- for(let j=0;j<=10;j++){box(w*(j/10-.5),.61,-6,.18,1.42,.18,'805338');if(j%2===0)plant(w*(j/10-.5),-.22,-8,4+rnd()*4,'hackberry',true)}
+ for(let j=0;j<=10;j++){box(w*(j/10-.5),.61,-6,.18,1.42,.18,'805338');if(j%2===0)plant((j<5?-1:1)*(w*.25+Math.abs(j-5)*w*.063),-.22,-8,4+rnd()*4,'hackberry',true)}
  for(let t of [.5,1.04])box(0,t,-6,w,.13,.13,'c19b73')
  for(let i=0;i<420;i++){let u=w*(rnd()-.5),v=rnd()*9-5
  if(Math.abs(u)<2.65&&Math.abs(v)<1.26)continue
@@ -1642,10 +1698,10 @@ const itinerary=[
  [4,'明远楼'],
  [7,'泽湖'],
  [9.5,'晚翠园'],
- [11.5,'孔雀园'],
- [13.5,'实验场'],
- [15,'梓苑'],
- [17,'桦苑足球场'],
+ [12,'孔雀园'],
+ [14.5,'实验场'],
+ [16.25,'梓苑'],
+ [17.25,'桦苑足球场'],
  [19,'楠苑体育场'],
  [21,'楠苑'],
  [22.5,'格物楼樱花道'],
@@ -1687,25 +1743,40 @@ const pathKeys=[
  [4.55,-99,-305,-14,162,-9,99,1],
  [5.5,-54,-166,10,164,-1,94,4],
  [6.15,-39,-92,26,180,8,88,10],
- [6.65,-67,-48,41,220,20,96,24],
- [7.35,-176,-74,58,263,18,100,19],
- [8.15,-326,-161,32,287,16,93,8],
- [8.88,-432,-211,-20,288,14,86,3],
- [9.4,-480,-225,-18,299,12,86,3],
- [10,-581,-306,3,290,20,95,-6],
- [10.6,-668,-306,14,239,28,102,-23],
- [11.25,-674,-250,5,177,24,96,-12],
- [11.9,-638,-204,-13,164,24,85,3],
- [12.35,-630,-185,-19,171,36,79,8],
- [12.63,-628,-177,-17.5,195,35,86,13],
- [13.12,-654,-138,12,216,22,101,12],
- [13.75,-785,15,26,221,23,102,4],
- [14.25,-852,86,-8,213,32,84,-8],
- [14.55,-862,97,-15,195,43,80,-15],
- [14.9,-865,115,-4,150,30,90,-20],
- [15.56,-787,192,52,115,26,96,-13],
- [16.4,-627,342,104,138,32,102,15],
- [17.45,-527,525,68,151,27,95,5],
+ [6.48,-59,-52,37,218,20,96,23],
+ [7.02,-175,-85,46,262,19,103,18],
+ [7.62,-346,-178,9,289,18,96,6],
+ [8.03,-446,-215,-26,293,13,85,2],
+ [8.28,-462.6,-223.4,-30.43,300,10,65,1],
+ [8.54,-465.2,-223.55,-30.99,305,7,55,0],
+ [9,-466.42,-223.25,-31.13,340,5,56,0],
+ [9.36,-467.15,-223.35,-30.84,326,9,63,-3],
+ [9.54,-486,-234,-22,304,12,91,-6],
+ [9.89,-601,-298,-5,304,18,98,-4],
+ [10.15,-649,-333,-16.4,305,27,84,2],
+ [10.38,-668.9,-344.6,-24.5,342,15,78,7],
+ [10.68,-675.5,-347,-28.1,17,2,77,3],
+ [11.03,-679.15,-350,-28.78,40,3,73,0],
+ [11.29,-680.7,-350.35,-25.1,55,18,77,5],
+ [11.57,-685,-334,-12,110,33,99,20],
+ [11.92,-656,-237,-4,159,27,96,12],
+ [12.09,-631,-193,-17,167,32,88,5],
+ [12.24,-627.63,-180,-26.64,173,17,77,1],
+ [12.46,-627.61,-177.32,-28.53,170,5,70,1],
+ [12.82,-627.13,-176.4,-28.77,177,1,80,0],
+ [13.23,-626.58,-176.20,-28.83,191,0,79,0],
+ [13.46,-626.22,-176.46,-28.1,198,14,76,4],
+ [13.78,-633,-162,-14,213,24,98,11],
+ [14.18,-736,-39,35,222,23,105,9],
+ [14.55,-845,64,1,211,28,99,-3],
+ [14.83,-864.47,97,-23,191,16,76,-5],
+ [15.05,-864.2,100.99,-24.84,199,4,69,-2],
+ [15.38,-864.48,101.54,-24.84,193,1,62,0],
+ [15.73,-865.09,101.85,-24.78,177,0,59,0],
+ [16.02,-865.88,101.24,-24.36,161,12,66,-4],
+ [16.29,-858,113,-10,134,22,95,-17],
+ [16.69,-730,250,84,132,28,104,-4],
+ [17.51,-527,525,68,151,27,95,5],
  [18.06,-474,636,46,143,19,98,-11],
  [18.84,-354,802,110,133,31,100,-12],
  [19.64,-231,923,134,112,43,96,-17],
@@ -1793,7 +1864,7 @@ function poseAt(ms){
 // Short symmetric shutter smoothing suppresses sharp acceleration around pivots.
 function shotAt(ms){
  const v=poseAt(ms),w=1-T.MathUtils.smoothstep(Math.abs(ms-35880),80,510)
- const reach=Math.min(192-141*w,ms,60000-ms)
+ const reach=Math.min(192-141*w,ms,60000-ms,192-90*T.MathUtils.smoothstep(ms,7660,8100)*(1-T.MathUtils.smoothstep(ms,16100,16600)))
  if(reach<1)return v
  const out=v.map(x=>x*20)
  for(let i=1;i<=3;i++){
@@ -1801,12 +1872,31 @@ function shotAt(ms){
   const c=[0,15,6,1][i]
   for(let j=0;j<v.length;j++)out[j]+=c*(a[j]+b[j])
  }
- return out.map(x=>x/64)
+ const view=out.map(x=>x/64)
+ const [t,x,z,y,h,d]=view
+ // Follow a moving subject on an arc. Fade to the outbound heading before overtaking it.
+ for(const [a,b,c,e,tx,ty,tz] of [
+  [7.64,8.22,9.17,9.43,-465.89+.42*(t-11.2),-31.24,-226+.08*Math.sin(1.6*(t-11.2))],
+  [10.06,10.44,10.98,11.37,-671.92,-29.18,-358.65],
+  [11.97,12.31,13.24,13.49,-627,-28.79,-174],
+  [14.51,15.01,15.82,16.08,-864.94,-25.09+.33*T.MathUtils.smoothstep(t,14.92,15.5),103.53]
+ ]){
+   const k=T.MathUtils.smoothstep(t,a,b)*(1-T.MathUtils.smoothstep(t,c,e))
+   if(!k)continue
+   const dir=Math.atan2(tx-x,z-tz)/rad
+   view[4]+=((dir-h+900)%360-180)*k
+   view[5]+=(Math.atan2(y-ty,Math.hypot(tx-x,z-tz))/rad-d)*k
+ }
+ return view
 }
 const JIT=[0,0];window.setJitter=(x,y)=>{JIT[0]=x*2/PW;JIT[1]=y*2/PH}
 function place([t,x,z,y,heading,dip,hf,roll]){
  const agl=Math.max(3,y-(elevation(x,z)||0))
  artFocus=T.MathUtils.clamp(agl/Math.max(.22,Math.sin(dip*rad)),23,3800);cine=true
+ for(const [start,end,ax,az] of [[8.33,9.39,-466+.42*(t-11.2),-226],[12.33,13.42,-627,-174],[14.99,16.03,-865,103.54]]){
+   const w=T.MathUtils.smoothstep(t,start-.34,start)*(1-T.MathUtils.smoothstep(t,end,end+.29))
+   artFocus=T.MathUtils.lerp(artFocus,Math.hypot(x-ax,z-az),w)
+ }
  cam.position.set(x,y,z);cam.rotation.set(-dip*rad,-heading*rad,-roll*rad,'YXZ')
  cam.fov=2*Math.atan(Math.tan(hf*rad*.5)/ASPECT)/rad
  cam.near=Math.max(.14,agl*.016);cam.far=7200;cam.updateProjectionMatrix()
@@ -2448,7 +2538,7 @@ function draw(target = null) {
   post.uniforms.focusD.value=artFocus
   if(printMode.value===1){
    R.setRenderTarget(pageRT);R.render(postScene,postCam)
-   let p=pageMat.uniforms;p.focus.value=artFocus;p.nearZ.value=cam.near;p.farZ.value=cam.far;p.day.value=sunup.value;p.aperture.value=(cine?.29:.27)*(1-T.MathUtils.smoothstep(cam.position.y,400,1260))
+   let p=pageMat.uniforms;p.focus.value=artFocus;p.nearZ.value=cam.near;p.farZ.value=cam.far;p.day.value=sunup.value;p.aperture.value=(cine?.29+.89*(1-T.MathUtils.smoothstep(artFocus,4,18)):.27)*(1-T.MathUtils.smoothstep(cam.position.y,400,1260))
    R.setRenderTarget(target);R.render(pageScene,postCam)
   }else{R.setRenderTarget(target);R.render(postScene,postCam)}
 }

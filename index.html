@@ -12,7 +12,7 @@
 <body class="intro">
 <main><canvas id="frame" aria-label="云南大学呈贡校区三维漫游"></canvas><div id="pins"></div></main>
 <div id="theatre">
-<video id="reel" autoplay loop playsinline muted preload="auto" disablepictureinpicture disableremoteplayback poster="cover.jpg" src="open.mp4"></video>
+<video id="reel" autoplay loop playsinline muted preload="auto" disablepictureinpicture disableremoteplayback poster="cover.jpg"></video>
 <div id="sceneCaption" hidden><h2 id="sceneName"></h2></div>
 <button id="enter">点击任意键进入云大</button>
 </div>
@@ -35,7 +35,7 @@
  window.addEventListener('click',open,true)
  window.addEventListener('keydown',open,true)
  window.campusReady=()=>{prepared=true;arrive()}
- v.muted=true;v.play().catch(()=>{})
+ v.muted=true
  window.addEventListener('error',e=>{
   if(!prepared&&e.message){enter.hidden=false;enter.textContent='三维场景未能载入，点击重试';enter.onclick=()=>location.reload();requested=true;window.removeEventListener('click',open,true)}
  })
@@ -43,6 +43,7 @@
 </script>
 
 
+<script src="lake/reel.js?v=lake2"></script>
 <div id="controls">
 <aside id="locator" hidden>
 <canvas id="map" title="北向朝上，点击定位" aria-label="校园地图，蓝箭头为相机朝向，橙点为焦点"></canvas>
@@ -96,7 +97,7 @@
 </div>
 <script src="three.min.js"></script>
 <script src="geo.js"></script>
-<script src="film.js"></script>
+<script src="film.js?v=lake2"></script>
 <script src="explore.js"></script>
 </body></html>
 
