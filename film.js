@@ -2221,7 +2221,8 @@ vec3 printAt(vec3 processed, vec3 world, vec3 n, float z, bool skyPix, float edg
  vec2 H=p-vec2(-231.,282.);H=vec2(dot(H,vec2(.342,.93969)),dot(H,vec2(-.93969,.342)));
  vec2 B=p-vec2(-105.,138.);B=vec2(dot(B,vec2(.95106,-.30902)),dot(B,vec2(.30902,.95106)));
  bool library=abs(L.x)<82.&&L.y<55.&&L.y> -72.&&h>3.85;
- bool hall=abs(H.x)<65.&&H.y<33.&&H.y> -33.&&h> -1.;
+ float hallY=h+8.;
+ bool hall=abs(H.x)<66.9&&H.y<32.1&&H.y> -32.&&hallY> -8.75;
  bool mainBlock=abs(M.x)<65.&&M.y<27.&&M.y> -25.&&h>7.8;
  bool tower=max(abs(B.x),abs(B.y))<7.55&&h>5.8;
  bool land=abs(cr.a-.905)<.021;
@@ -2240,8 +2241,8 @@ vec3 printAt(vec3 processed, vec3 world, vec3 n, float z, bool skyPix, float edg
   nocturne=vec3(.021,.139,.218)+vec3(.06,.12,.28)*b;
  }else if(hero){
    float u=library?L.x:mainBlock?M.x:H.x;
-   float height=library?h-4.:mainBlock?h-8.:h;
-   float period=library?2.84:mainBlock?4.67:4.48;
+   float height=library?h-4.:mainBlock?h-8.:hallY;
+   float period=library?2.84:mainBlock?4.67:abs(H.x)<16.?5.23:4.48;
    float stripe=abs(fract(u/period)-.5);
    float washUp=exp(-stripe*stripe*mix(65.,9.,smoothstep(0.,20.,height)));
    float wall=1.-smoothstep(.1,.94,abs(n.y));
@@ -2250,8 +2251,9 @@ vec3 printAt(vec3 processed, vec3 world, vec3 n, float z, bool skyPix, float edg
    nocturne=nightBase*.81+wall*(brass*(.23+.35*washUp+.24*up)+ivoryLight*.43*lip);
    if(n.y>.6)nocturne+=lamp*.17;
    if(warm&&n.y>.4)nocturne+=vec3(.19,.049,.018);
-   float cornice=library?min(abs(h-22.08),abs(h-29.74)):mainBlock?min(abs(h-30.45),abs(h-11.94)):min(abs(h-15.15),abs(h-19.));
+   float cornice=library?min(abs(h-22.08),abs(h-29.74)):mainBlock?min(abs(h-30.45),abs(h-11.94)):(abs(H.x)<22.1?min(abs(hallY-15.15),abs(hallY-19.)):abs(hallY-14.82));
    nocturne+=ivoryLight*.57*exp(-2.85*cornice);
+   if(hall)nocturne=mix(nightBase+lamp*.46,nocturne,smoothstep(-5.6,-.35,hallY));
  }else{
    nocturne+=lamp*.35+vec3(.106,.046,.009)*float(warm);
  }
@@ -2333,7 +2335,7 @@ vec3 printAt(vec3 processed, vec3 world, vec3 n, float z, bool skyPix, float edg
      float highlight=smoothstep(.621,.723,paintMark)*smoothstep(.36,.86,wood)*fade;
      C=mix(C,vec3(1.,.936,.445),highlight*.68*light);
     }
-    if(!foliage && !glass && !waterPlane && n.y<.89){
+    if(abs(cr.a-.59)>.018 && !foliage && !glass && !waterPlane && n.y<.89){
      float ht=dot(world,vec3(.71,1.,.36))*.92;
      float crosshatch=smoothstep(.76,.91,fract(ht*4.05+fine*.38))*(1.-smoothstep(.016,.118,foot));
      C*=1.-.18*crosshatch*(1.-l)*light;
@@ -2430,7 +2432,7 @@ vec3 printAt(vec3 processed, vec3 world, vec3 n, float z, bool skyPix, float edg
         float fw = fwidth(hv);                                         // stripes per pixel: fade out before they get too fine to draw cleanly
         float st = 1. - smoothstep(.0, fw * 1.5 + .08, abs(fract(hv) - .5) - .32);
         float castOnly = smoothstep(.12, .22, dot(nw, sunDir));          // faces the sun but is in shade = a cast shadow; turned-away sides stay plain two-tone
-        float hatchOn = sh * castOnly * (1. - smoothstep(.3, .65, fw));
+        float hatchOn = step(.018,abs(texture2D(tC,vUv).a-.59)) * sh * castOnly * (1. - smoothstep(.3, .65, fw));
         c = mix(c, c * vec3(.62, .64, .80), st * hatchOn * .7);
         // hatching: fine diagonal strokes, broken up by noise, only inside shadow
         float hx = (p.x - p.y) * .18 + noise(p * .03) * 3.;
