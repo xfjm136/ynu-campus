@@ -14,3 +14,43 @@ https://github.com/dotslashsimran/simcraft/tree/main/skills/video/perspective-il
 獬豸原图 xiezhi.jpg 由项目作者提供，版权归原作者所有。
 
 个人饭制，非云南大学官方出品。云大相关素材版权归云南大学所有，第三方素材版权归各自权利人所有。如有侵权，必删。校园景观无法完全还原，难免有疏漏，敬请见谅。
+
+《山风过庭》为本项目创作的器乐配乐。吉他、贝斯、竖琴、长笛、弦乐和簧风琴采样来自
+Tone.js Instruments, Nicholaus P. Brosowsky
+https://github.com/nbrosowsky/tonejs-instruments
+Samples CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+采样经过剪裁、移调、包络、混响及混音处理。鼓组、环境音及部分簧管音色为合成。
+bass        - Karoryfer
+bassoon     - VSO2
+cello       - Freesound - 12408__flcellogrl__real-cello-notes
+contrabass  - VSO2
+flute       - VSO2
+french horn - VSO2
+guitar ac   - Iowa
+guitar el   - Karoryfer
+guitar ny   - Freesound - 11573__quartertone__classicalguitar-multisampled
+harmonium   - Freesound - 330410__donyaquick__harmonium-samples-all-keys-and-drones
+harp        - VSO2
+organ       - VSO2
+piano       - VSO2
+sax         - Karoryfer
+trombone    - VSO2
+trumpet     - VSO2
+tuba        - VSO2
+violin      - VSO2
+xylophone   - VSO2
+
+
+https://freesound.org
+https://www.karoryfer.com/karoryfer-samples
+http://vis.versilstudios.net/vsco-community.html
+http://theremin.music.uiowa.edu/
+
+
+
+
+
+
+
+
+

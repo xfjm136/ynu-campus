@@ -142,3 +142,8 @@ select{flex:1;min-width:0;width:100%;height:41px;font-size:14px;outline-offset:2
 #sceneCaption h2{font-family:"KaiTi","STKaiti","Songti SC",serif;font-weight:600;letter-spacing:.1em}
 .cinema #sceneCaption{background:radial-gradient(ellipse 46% 32% at 4% 100%,#071b30ae,transparent)}
 @media(max-aspect-ratio:5/4){.cinema #sceneCaption{background:none}}
+
+@media(max-aspect-ratio: 1/1){
+ .intro #reel{object-fit:contain;background:linear-gradient(#132838,#071623 65%,#0d2534)}
+}
+#sceneCaption{will-change:opacity}

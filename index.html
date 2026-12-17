@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#184863">
-<meta name="description" content="在云海间俯瞰云南大学呈贡校区。观看一分钟昼夜短片，或从明远楼出发，自由漫游校园。个人创作，非官方作品。">
+<title>云上云大 · 云南大学呈贡校区</title>
+<link rel="stylesheet" href="campus.css?v=49db63a38f">
 <link rel="icon" href="data:,">
-<title>云上昼夜 · 云南大学呈贡校区</title>
-<link rel="stylesheet" href="campus.css">
+<meta name="description" content="两分钟飞越云南大学呈贡校区，探索泽湖、晚翠园、云山和点亮的校园。个人创作，非官方作品。">
 </head>
 <body class="intro">
 <main><canvas id="frame" aria-label="云南大学呈贡校区三维漫游"></canvas><div id="pins"></div></main>
 <div id="theatre">
-<video id="reel" autoplay loop playsinline muted preload="auto" disablepictureinpicture disableremoteplayback poster="cover.jpg"></video>
+<video id="reel" autoplay loop playsinline muted preload="auto" disablepictureinpicture disableremoteplayback poster="cover.jpg?v=33100ae4ac"></video>
 <div id="sceneCaption" hidden><h2 id="sceneName"></h2></div>
 <button id="enter">点击任意键进入云大</button>
 </div>
@@ -43,7 +43,7 @@
 </script>
 
 
-<script src="lake/reel.js?v=lake2"></script>
+<script src="reel/start.js?v=7b8621688d"></script>
 <div id="controls">
 <aside id="locator" hidden>
 <canvas id="map" title="北向朝上，点击定位" aria-label="校园地图，蓝箭头为相机朝向，橙点为焦点"></canvas>
@@ -57,7 +57,7 @@
 <div class="line"><label class="loc"><svg viewBox="0 0 24 24"><path d="M12 22S4 14 4 10A8 8 0 1 1 20 10Q20 14 12 22Z"/><circle cx="12" cy="10" r="3"/></svg><select id="poi" aria-label="前往地点"><option value="">全校鸟瞰</option></select></label><button id="full">全校</button></div>
 <div class="line modes"><button id="focus">定点环视</button><button id="roam">自由漫游</button></div>
 <label class="line climate">雨夜<input type="range" id="weather" min="0" max="100" value="100" aria-label="天气">晴天</label>
-<div class="options"><button id="maptoggle">地图</button><button id="tags">地名</button><button id="styleBtn" class="active" aria-pressed="true">版画</button><button id="expand">全屏</button></div>
+<div class="options"><button id="maptoggle">地图</button><button id="tags">地名</button><button id="styleBtn" class="active" aria-pressed="true">光影</button><button id="expand">全屏</button></div>
 <p id="help"></p>
 <button id="about" aria-expanded="false" aria-controls="invitation"><span>欢迎报考云南大学</span>版权声明 ›</button>
 </div>
@@ -71,7 +71,7 @@
  <section aria-label="版权声明">
   <h3>版权声明</h3>
   <p>本作品为个人饭制，非云南大学官方出品。</p>
-  <p>云大相关素材版权归云南大学所有，第三方素材版权归各自权利人所有。<br>如有侵权，必删。</p>
+  <p>云大相关素材版权归云南大学所有，第三方素材版权归各自权利人所有。<br>如有侵权，必删。</p><p>配乐《山风过庭》采样自 <a href="https://github.com/nbrosowsky/tonejs-instruments" rel="noopener" target="_blank">N. P. Brosowsky</a> 的乐器库，经移调与混音，按 <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener" target="_blank">CC BY 3.0</a> 署名。</p>
   <p>校园难以完全还原，如有瑕疵，敬请见谅。</p>
  </section>
  <button id="backToCampus">返回菜单</button>
@@ -97,7 +97,7 @@
 </div>
 <script src="three.min.js"></script>
 <script src="geo.js"></script>
-<script src="film.js?v=lake2"></script>
-<script src="explore.js"></script>
+<script src="film.js?v=04d67118b4"></script>
+<script src="explore.js?v=fabc80872c"></script>
 </body></html>
 

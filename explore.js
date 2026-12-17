@@ -368,6 +368,8 @@ let shownShot=-1,frameTicket=null
 function captionAt(time){
  if(!root.classList.contains('cinema'))return
  const i=Math.max(0,Math.min(names.length-1,sceneTime(time*1000+.01).k))
+ const edge=(itinerary[i+1]?.[0]??119.47)-time
+ caption.style.opacity=String(Math.max(0,Math.min(1,(time-itinerary[i][0]-(i?.22:0))/.17,(edge-.12)/.16)))
  if(i===shownShot)return
  shownShot=i
  $('sceneName').textContent=names[i]
@@ -419,7 +421,7 @@ $('weather').oninput=e=>{sky=manualDay=+e.target.value/100;dirty=true;ui()}
 $('styleBtn').onclick=()=>{
  printMode.value=1-printMode.value
  $('styleBtn').classList.toggle('active',!!printMode.value)
- $('styleBtn').textContent=printMode.value?'版画':'原色'
+ $('styleBtn').textContent=printMode.value?'光影':'原色'
  $('styleBtn').setAttribute('aria-pressed',String(Boolean(printMode.value)))
  dirty=true
 }
@@ -434,10 +436,12 @@ function ui(){
  (walk?'左侧摇杆移动，右侧升降，拖动环视':'拖动旋转，双指缩放，双击定位'):
  (walk?'WASD 移动　Q / E 降升　Shift 加速':'拖动旋转　滚轮缩放　双击定位')
 }
+const touchView=matchMedia('(pointer:coarse)').matches
+let budget=1,avgDelta=17,framesMeasured=0
 function resizeScene(){
  let w=board.clientWidth,h=board.clientHeight
  if(!w||!h)return
- const scale=Math.min(devicePixelRatio,1.85,Math.sqrt((matchMedia('(pointer:coarse)').matches?950000:2130000)/(w*h)))
+ const scale=Math.min(devicePixelRatio,1.85,Math.sqrt(((touchView?1110000:2880000)*budget)/(w*h)))
  w=Math.round(w*scale);h=Math.round(h*scale)
  if(board.width!==w||board.height!==h){
   R.setSize(w,h,false)
@@ -451,10 +455,20 @@ function frame(now){
  const delta=now-last;last=now
  requestAnimationFrame(frame)
  if(!first&&(root.classList.contains('intro')||root.classList.contains('cinema')||document.hidden))return
+ if(delta>0&&delta<110){
+   avgDelta=avgDelta*.948+.052*delta
+   if(++framesMeasured===80){
+    framesMeasured=0
+    const prev=budget
+    if(avgDelta>(touchView?35:23)) budget=Math.max(.45,budget*.78)
+    else if(avgDelta<(touchView?24:18.4))budget=Math.min(1,budget+.09)
+    if(prev!==budget)dirty=true
+   }
+ }
  if(walk)drive(Math.min(.085,delta*.001))
- if(!dirty&&now-lastRender<(walk?29:orbit.r>715?78:35))return
+ if(!dirty&&now-lastRender<(touchView?28:15.5))return
  if(dirty)resizeScene()
- rainClock=active==='birds'?9100+1560*Math.sin(now*.0004):(rainClock+Math.min(150,now-lastRender))%60000
+ rainClock=active==='birds'?9100+1560*Math.sin(now*.0004):(rainClock+Math.min(150,now-lastRender))%120000
  lastRender=now
  TICK.forEach(f=>f(rainClock))
  post.uniforms.cloudTime.value=now*.001
