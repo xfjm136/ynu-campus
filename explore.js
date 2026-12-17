@@ -2,9 +2,10 @@ if(!location.search.includes('capture'))window.READY.then(()=>{
 const $=id=>document.getElementById(id),board=$('frame')
 const sites={nanCourts:[-205,-25,995,'楠苑球场'],peacock:[-627,-29.7,-174,'孔雀园'],alpaca:[-865,-26.3,104,'羊驼试验场'],gardenwalk:[190.6,22,224.74,'云山花径'],scope:[220.4,37.5,138.28,'光学望远镜'],soccer:[-478,-27.3,613,'桦苑足球场'],courts:[1139,-8.2,-51,'东门球场'],fountain:[-41.3,0,553,'图书馆喷泉'],atrium:[-31,0,504,'图书馆内院'],birds:[-466,-31,-226,'泽湖黑天鹅'],blossom:[304,3,555,'格物楼樱花道'],...GEO.sites,lake:[-512,-32,-249,'泽湖'],east:[900,-7,-98,'呈东体育场'],south:[-19,-20,969,'楠苑田径场'],mount:[167,22,185,'云山植物园'],flag:[-353.16,-13.14,326.46,'文典广场国旗台'],square:[-317,-13,313,'文典广场'],blue:[1010,-4,-162,'云湖']}
 delete sites[98]
+sites.insidepool=[1041,-11.4,-224,'游泳馆 · 泳池']
 let free=true,last=performance.now(),cursor,orbit,dirty=true,pinned=false,active='',rainClock=0
-let featured=['nanCourts','peacock','alpaca','soccer','courts','39','24','62','60','90','87','42','2','lake','square','mount','east','south','blue','30','35','11','70','1','10','36','37','80','82','64']
-let choices=Array.from(new Set(['43','6','90','87','fountain','square','south','nanCourts','mount','gardenwalk','30','scope','31','peacock','alpaca','39','60','62','24','36','courts','east','soccer','35','90','square','flag','42','87','fountain','atrium','birds','blossom','49','71','78','4',...featured,...Object.keys(sites)])).filter(k=>![23,29,32,89,92,98].includes(+k))
+let featured=['nanCourts','peacock','alpaca','soccer','courts','111','39','24','62','60','90','87','42','2','lake','square','mount','east','south','blue','30','35','11','70','1','10','36','37','80','82','64']
+let choices=Array.from(new Set(['43','6','90','87','fountain','square','south','nanCourts','mount','gardenwalk','111','insidepool','30','scope','31','peacock','alpaca','39','60','62','24','36','courts','east','soccer','35','90','square','flag','42','87','fountain','atrium','birds','blossom','49','71','78','4',...featured,...Object.keys(sites)])).filter(k=>![23,29,32,89,92,98].includes(+k))
 $('poi').append(new Option('当前位置','here'));$('poi').lastChild.disabled=true;for(let k of choices){if(sites[k][3].startsWith('未知'))continue;let o=document.createElement('option');o.value=k;o.textContent=sites[k][3];$('poi').append(o)}
 let markers=choices.map(k=>{let b=document.createElement('button');b.className='pin';b.textContent=sites[k][3];b.hidden=false;b.style.display='none';b.onclick=()=>go(k);$('pins').append(b);return [k,b]})
 let walk=false,sky=1,fly=null,pressed=new Set(),touches=new Map(),stick=[0,0],lift=0,fast=false
@@ -144,7 +145,7 @@ window.onresize=()=>{dirty=true;ui()}
 
 const panel=$('locator'),map=$('map'),ctx=map.getContext('2d'),nav=$('maptoggle')
 let mapView,nearby=[],mini=true,checkMode=false
-const places=['43','6','alpaca','peacock','nanCourts','35','90','87','square','42','2','lake','east','south','blue','mount','fountain','blossom','30','70','1','3','4','6','10','11','36','37','80','82','64','14','54','53','62','85','45','17','51','63','0','5','41','44','12','13','22','71','72','73','8','52','16','15','38','26','20','60','91']
+const places=['43','6','alpaca','peacock','111','39','nanCourts','35','90','87','square','42','2','lake','east','south','blue','mount','fountain','blossom','30','70','1','3','4','6','10','11','36','37','80','82','64','14','54','53','62','85','45','17','51','63','0','5','41','44','12','13','22','71','72','73','8','52','16','15','38','26','20','60','91']
 const roads=GEO.roads.map(([name,type,width,points])=>({name,type,width:width*.86,points}))
 function mapPaint(){
  const night=sky<.39
@@ -202,6 +203,8 @@ function mapPaint(){
  rect(-271,465.15,11,21.6,.372,(night?'#364256':'#eee8db'),(night?'#817067':'#b7aaa0'))
  g.beginPath();g.arc(X(-349.3),Z(461.65),7.85*scale,0,2*PI);g.fillStyle=(night?'#505465':'#d9ccc1');g.fill()
  let site=(a,b,r,blocks)=>{let t=r*rad;for(let [u,v,w,d,c] of blocks)rect(a+Math.cos(t)*u+Math.sin(t)*v,b-Math.sin(t)*u+Math.cos(t)*v,w,d,t,c||(night?'#825c47':'#d3bcae'),c?null:(night?'#daa367':'#987c6d'))}
+ site(-673.73,-347.27,-124,[[0,0,30,22,(night?'#384333':'#f5e5ce')],[0,-8.62,14,8.8]])
+ site(1041,-224,-46,[[0,0,63,38,(night?'#496680':'#88a2ae')],[37,0,10,23,(night?'#30425c':'#658394')]])
  site(0,0,-162,[[0,0,108,20],[0,0,26,32],[53,0,19,31],[-53,0,19,31],[0,85,25,9,(night?'#16456a':'#9ed4e4')],[0,255,41,325,(night?'#404956':'#f8f4e9')]])
  site(-33,506,-10,[[0,38,168,230,(night?'#364556':'#efeadc')],[0,0,58,67],[0,-55,123,18],[0,45,157,15],[-58,-2,21,91],[58,-2,21,91],[-83,102,24,20],[83,102,24,20],[0,167,52,41,(night?'#307ab4':'#88c6e3')]])
  site(-231,282,-70,[[0,86,80,118,(night?'#394357':'#efe8de')],[0,-6,128,19],[0,3,44,55]])
@@ -228,7 +231,7 @@ function mapPaint(){
  for(let k of [...new Set([active,...places,...choices])]){
  if(!k||!sites[k]||sites[k][3].startsWith('未知')||checkMode&&k!==active&&scale>.71)continue
  let [a,,b,name]=sites[k],u=X(a),v=Z(b)
- if(scale<.18&&!['35','90','87','42','2','lake','south','east','mount','alpaca',active].includes(k))continue
+ if(k==='insidepool'&&active!==k)continue; if(scale<.18&&!['39','111','35','90','87','42','2','lake','south','east','mount','alpaca',active].includes(k))continue
  if(u<0||u>W||v<0||v>H)continue
  let w=g.measureText(name).width/2+4
  for(let offset of [-13,14,-26,26]){
@@ -329,7 +332,7 @@ function go(k=''){
   '43':[-256,-7.6,459,63,.255,-68.65],
   '30':[225.46,32.63,148,55,.17,28.42],
   '31':[150,31.7,211,29,.29,28],
-  '39':[-675,-31,-356,41,.47,-25],
+  '39':[-670,-30.6,-344.5,15.5,.12,-123], '111':[1041,-5,-224,97,.265,-40],insidepool:[1041,-11.38,-224,22,.116,45.9],
   '36':[1034,-1,42,124,.55,121],
   '24':[969,9,145,77,.31,28],
   '60':[631,-1,-175,81,.35,10],
@@ -484,15 +487,20 @@ function frame(now){
  if(orbit.overview&&cam.aspect<.81){
    a+=1.54;b=Math.min(1.54,b+.072)
    r*=clamp(2150/(3340*cam.aspect*2*Math.tan(16.5*rad)*Math.min(2.72,1.76/cam.aspect)),.64,1.34)
-  }else if(cam.aspect<.97&&active!=='scope')r*=clamp(.84/cam.aspect,1,1.61)
+  }else if(cam.aspect<.97&&active!=='scope'&&active!=='insidepool')r*=clamp(.84/cam.aspect,1,1.61)
+  if(active==='insidepool'){
+    const theta=a-46*rad
+    b=clamp(b,-.04,1.5)
+    r=Math.min(r,28/Math.abs(Math.cos(theta)),16/Math.abs(Math.sin(theta)),9/Math.max(.01,Math.sin(b)))
+  }
   let xx=x+Math.sin(a)*r*Math.cos(b),zz=z+Math.cos(a)*r*Math.cos(b),yy=Math.max(y+r*Math.sin(b),(elevation(xx,zz)||0)+(fineLoc.includes(active)?.36:2.4))
   for(let [,,tag,low,high,p] of GEO.joints)if(insidePlan(p,xx,zz))yy=Math.max(yy,high+3)
   for(let [id,bx,by,bz,w,d,ang,style,n] of GEO.wing){
    let U=xx-bx,V=zz-bz
    if(Math.abs(U)+Math.abs(V)>w+d+5)continue
-   if(Math.abs(U*Math.cos(ang)-V*Math.sin(ang))<w/2+2&&Math.abs(U*Math.sin(ang)+V*Math.cos(ang))<d/2+2)yy=Math.max(yy,by+n*(style==='sports'?5.89:style==='dorm'?3.38:4.04)+6.2)
+   if(id===111&&active==='insidepool')continue; if(Math.abs(U*Math.cos(ang)-V*Math.sin(ang))<w/2+2&&Math.abs(U*Math.sin(ang)+V*Math.cos(ang))<d/2+2)yy=Math.max(yy,by+n*(style==='sports'?5.89:style==='dorm'?3.38:4.04)+6.2)
   }
-  artFocus=Math.hypot(xx-x,yy-y,zz-z);cine=false;cam.position.set(xx,yy,zz);cam.lookAt(x,y,z);cam.near=Math.max(.064,r*.016);cam.far=8000;cam.fov=active==="scope"?68:active==="fountain"?35:33;
+  artFocus=Math.hypot(xx-x,yy-y,zz-z);cine=false;cam.position.set(xx,yy,zz);cam.lookAt(x,y,z);cam.near=Math.max(.064,r*.016);cam.far=8000;cam.fov=active==='39'?46:active==='insidepool'?53:active==="scope"?68:active==="fountain"?35:33;
   cam.fov=Math.min(90,2*Math.atan(Math.tan(.5*cam.fov*rad)*clamp(1.76/cam.aspect,1,2.72))/rad)
   cam.updateProjectionMatrix()
   if(checkMode&&mini&&panel.classList.contains('big')&&active&&board.clientWidth>740){
