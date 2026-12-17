@@ -1,9 +1,10 @@
 if(!location.search.includes('capture'))window.READY.then(()=>{
 const $=id=>document.getElementById(id),board=$('frame')
-const sites={nanCourts:[-205,-25,995,'楠苑球场'],peacock:[-627,-29.7,-174,'孔雀园'],alpaca:[-865,-26.3,104,'实验场 · 羊驼'],gardenwalk:[190.6,22,224.74,'云山花径'],scope:[220.4,37.5,138.28,'光学望远镜'],soccer:[-478,-27.3,613,'桦苑足球场'],courts:[1139,-8.2,-51,'东门球场'],fountain:[-41.3,0,553,'图书馆喷泉'],atrium:[-31,0,504,'图书馆内院'],birds:[-466,-31,-226,'泽湖黑天鹅'],blossom:[304,3,555,'格物楼樱花道'],...GEO.sites,lake:[-512,-32,-249,'泽湖'],east:[900,-7,-98,'呈东体育场'],south:[-19,-20,969,'楠苑田径场'],mount:[167,22,185,'云山植物园'],flag:[-353.16,-13.14,326.46,'文典广场国旗台'],square:[-317,-13,313,'文典广场'],blue:[1010,-4,-162,'云湖']}
+const sites={nanCourts:[-205,-25,995,'楠苑球场'],peacock:[-627,-29.7,-174,'孔雀园'],alpaca:[-865,-26.3,104,'羊驼试验场'],gardenwalk:[190.6,22,224.74,'云山花径'],scope:[220.4,37.5,138.28,'光学望远镜'],soccer:[-478,-27.3,613,'桦苑足球场'],courts:[1139,-8.2,-51,'东门球场'],fountain:[-41.3,0,553,'图书馆喷泉'],atrium:[-31,0,504,'图书馆内院'],birds:[-466,-31,-226,'泽湖黑天鹅'],blossom:[304,3,555,'格物楼樱花道'],...GEO.sites,lake:[-512,-32,-249,'泽湖'],east:[900,-7,-98,'呈东体育场'],south:[-19,-20,969,'楠苑田径场'],mount:[167,22,185,'云山植物园'],flag:[-353.16,-13.14,326.46,'文典广场国旗台'],square:[-317,-13,313,'文典广场'],blue:[1010,-4,-162,'云湖']}
+delete sites[98]
 let free=true,last=performance.now(),cursor,orbit,dirty=true,pinned=false,active='',rainClock=0
 let featured=['nanCourts','peacock','alpaca','soccer','courts','39','24','62','60','90','87','42','2','lake','square','mount','east','south','blue','30','35','11','70','1','10','36','37','80','82','64']
-let choices=Array.from(new Set(['43','6','98','90','87','fountain','square','south','nanCourts','mount','gardenwalk','30','scope','31','peacock','alpaca','39','60','62','24','36','courts','east','soccer','35','90','square','flag','42','87','fountain','atrium','birds','blossom','49','71','78','4',...featured,...Object.keys(sites)])).filter(k=>![23,29,32,89,92].includes(+k))
+let choices=Array.from(new Set(['43','6','90','87','fountain','square','south','nanCourts','mount','gardenwalk','30','scope','31','peacock','alpaca','39','60','62','24','36','courts','east','soccer','35','90','square','flag','42','87','fountain','atrium','birds','blossom','49','71','78','4',...featured,...Object.keys(sites)])).filter(k=>![23,29,32,89,92,98].includes(+k))
 $('poi').append(new Option('当前位置','here'));$('poi').lastChild.disabled=true;for(let k of choices){if(sites[k][3].startsWith('未知'))continue;let o=document.createElement('option');o.value=k;o.textContent=sites[k][3];$('poi').append(o)}
 let markers=choices.map(k=>{let b=document.createElement('button');b.className='pin';b.textContent=sites[k][3];b.hidden=false;b.style.display='none';b.onclick=()=>go(k);$('pins').append(b);return [k,b]})
 let walk=false,sky=1,fly=null,pressed=new Set(),touches=new Map(),stick=[0,0],lift=0,fast=false
@@ -143,7 +144,7 @@ window.onresize=()=>{dirty=true;ui()}
 
 const panel=$('locator'),map=$('map'),ctx=map.getContext('2d'),nav=$('maptoggle')
 let mapView,nearby=[],mini=true,checkMode=false
-const places=['43','6','98','nanCourts','35','90','87','square','42','2','lake','east','south','blue','mount','fountain','blossom','30','70','1','3','4','6','10','11','36','37','80','82','64','14','54','53','62','85','45','17','51','63','0','5','41','44','12','13','22','71','72','73','8','52','16','15','38','26','20','60','91']
+const places=['43','6','alpaca','peacock','nanCourts','35','90','87','square','42','2','lake','east','south','blue','mount','fountain','blossom','30','70','1','3','4','6','10','11','36','37','80','82','64','14','54','53','62','85','45','17','51','63','0','5','41','44','12','13','22','71','72','73','8','52','16','15','38','26','20','60','91']
 const roads=GEO.roads.map(([name,type,width,points])=>({name,type,width:width*.86,points}))
 function mapPaint(){
  const night=sky<.39
@@ -227,7 +228,7 @@ function mapPaint(){
  for(let k of [...new Set([active,...places,...choices])]){
  if(!k||!sites[k]||sites[k][3].startsWith('未知')||checkMode&&k!==active&&scale>.71)continue
  let [a,,b,name]=sites[k],u=X(a),v=Z(b)
- if(scale<.18&&!['35','90','87','42','2','lake','south','east','mount',active].includes(k))continue
+ if(scale<.18&&!['35','90','87','42','2','lake','south','east','mount','alpaca',active].includes(k))continue
  if(u<0||u>W||v<0||v>H)continue
  let w=g.measureText(name).width/2+4
  for(let offset of [-13,14,-26,26]){
@@ -324,7 +325,7 @@ function go(k=''){
  if(k==='birds')orbit={x:-466,y:-31.48,z:-226,r:6.5,b:.19,a:6*rad}
  const angles={
   '6':[-342,-6.75,421,100,.48,-137],
-  '98':[-260,-7.8,406,78,.67,-67],
+
   '43':[-256,-7.6,459,63,.255,-68.65],
   '30':[225.46,32.63,148,55,.17,28.42],
   '31':[150,31.7,211,29,.29,28],
@@ -332,8 +333,8 @@ function go(k=''){
   '36':[1034,-1,42,124,.55,121],
   '24':[969,9,145,77,.31,28],
   '60':[631,-1,-175,81,.35,10],
-  '62':[383,17,9,172,.43,-28],
-  mount:[161,23,194,286,.565,-46],gardenwalk:[190,23.3,225,8.8,.215,19],
+  '62':[388,20,15,75,.181,155],
+  mount:[188,23.2,227.7,13.5,.119,107],gardenwalk:[190.1,23.28,225.1,6.91,.061,89],
   scope:[220.4,39.69,138.28,3.4,-.034,58],
   alpaca:[-865,-25.43,104,5.1,.106,-12],
   peacock:[-626.76,-28.88,-174,4.72,.052,12],
@@ -421,7 +422,7 @@ $('weather').oninput=e=>{sky=manualDay=+e.target.value/100;dirty=true;ui()}
 $('styleBtn').onclick=()=>{
  printMode.value=1-printMode.value
  $('styleBtn').classList.toggle('active',!!printMode.value)
- $('styleBtn').textContent=printMode.value?'光影':'原色'
+ $('styleBtn').textContent=printMode.value?'绘本':'原色'
  $('styleBtn').setAttribute('aria-pressed',String(Boolean(printMode.value)))
  dirty=true
 }

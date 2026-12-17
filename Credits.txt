@@ -15,7 +15,7 @@ https://github.com/dotslashsimran/simcraft/tree/main/skills/video/perspective-il
 
 个人饭制，非云南大学官方出品。云大相关素材版权归云南大学所有，第三方素材版权归各自权利人所有。如有侵权，必删。校园景观无法完全还原，难免有疏漏，敬请见谅。
 
-《山风过庭》为本项目创作的器乐配乐。吉他、贝斯、竖琴、长笛、弦乐和簧风琴采样来自
+《山风过庭》为本项目创作的器乐配乐。吉他、贝斯、竖琴、长笛、弦乐、铜管、电吉他和簧风琴采样来自
 Tone.js Instruments, Nicholaus P. Brosowsky
 https://github.com/nbrosowsky/tonejs-instruments
 Samples CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
